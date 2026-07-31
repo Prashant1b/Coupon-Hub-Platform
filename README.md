@@ -1,48 +1,144 @@
-🏷️ Coupon Marketplace Platform
-A Coupon Marketplace Platform build with mongodb, express, reactjs and nodejs.
+# 🏷️ Coupon Marketplace Platform
 
-💡About this project
-A full-featured web application that allows users to buy and sell coupons securely. This platform serves as a digital marketplace where users can list unused coupons, discover deals, and trade coupons in a seamless, user-friendly environment.
+A full-stack **Coupon Marketplace Platform** built using **MongoDB, Express.js, React.js, and Node.js (MERN Stack)**.
 
-Users can:
+---
 
-Sign up with OTP verification
-Log in and view all available coupons
-Post their own coupons for sale
-Browse and buy listed coupons
-Cancel or manage their transactions
-I built this project to deepen my skills in full-stack development and real-time user flows like OTP authentication.
+# 💡 About this Project
 
-⚡ Technologies Used
-MONGODB
-EXPRESS
-REACT JS
-NODE JS
-TAILWINDCSS
-🚦 Running the Project
-To run the project in your local environment, follow these steps: ⬇️
+A full-featured web application that allows users to **buy and sell coupons securely**. This platform serves as a digital marketplace where users can list unused coupons, discover great deals, and trade coupons in a seamless, user-friendly environment.
 
-1️⃣ You need:
-Vite Tool
-NodeJs.
-Database (MongoDB) Free Cluster.
-2️⃣ Create .env file:
-Create a .env file to store your credentials:
+### ✨ Features
 
-DATABASE_URL
-RAZORPAY_KEY_ID
-RAZORPAY_KEY_SECRET
-EMAIL_USER
-EMAIL_PASSWORD
-JWT_SECRET
-PORT
-3️⃣ Download npm packages and Vite tool:
-For the backend side follow these steps: ⬇️
-Run npm install in the project directory to install the required dependencies.
-Run npm run server to get the project started.
-Open http://localhost:PORT (or the address shown in your console) in your web browser to view the app.
-For the frontend side follow these steps: ⬇️
-Run cd coupon-marketplace-plateform/frontend/ should go folder field.
-Run npm install in the project directory to install the required dependencies.
-Run npm run dev to get the project started.
-Open http://localhost:5173 (or the address shown in your console) in your web browser to view the app.
+- 🔐 Sign up with OTP verification
+- 👤 Login and view all available coupons
+- 📢 Post your own coupons for sale
+- 🛒 Browse and buy listed coupons
+- 📋 Cancel or manage your transactions
+
+This project helped me strengthen my full-stack development skills while implementing real-world features like **OTP authentication**, **payment integration**, and **secure user authentication**.
+
+---
+
+# ⚡ Technologies Used
+
+- 🍃 MongoDB
+- 🚀 Express.js
+- ⚛️ React.js
+- 🟢 Node.js
+- 🎨 Tailwind CSS
+- 💳 Razorpay
+- 🔑 JWT Authentication
+- 📧 Nodemailer
+
+---
+
+# 🚦 Running the Project
+
+## 📌 Prerequisites
+
+Make sure you have the following installed:
+
+- Node.js
+- Vite
+- MongoDB (Atlas Free Cluster or Local Database)
+
+---
+
+## 📁 Environment Variables
+
+Create a `.env` file inside the backend directory and add the following variables:
+
+```env
+DATABASE_URL=
+RAZORPAY_KEY_ID=
+RAZORPAY_KEY_SECRET=
+EMAIL_USER=
+EMAIL_PASSWORD=
+JWT_SECRET=
+PORT=
+```
+
+---
+
+# 🔧 Backend Setup
+
+```bash
+# Install dependencies
+npm install
+
+# Start backend server
+npm run server
+```
+
+Backend will run on:
+
+```text
+http://localhost:PORT
+```
+
+---
+
+# 💻 Frontend Setup
+
+```bash
+cd frontend
+
+# Install dependencies
+npm install
+
+# Start development server
+npm run dev
+```
+
+Frontend will run on:
+
+```text
+http://localhost:5173
+```
+
+---
+
+# 📂 Project Structure
+
+```text
+coupon-marketplace-platform/
+│
+├── backend/
+│   ├── controllers/
+│   ├── middleware/
+│   ├── models/
+│   ├── routes/
+│   ├── utils/
+│   ├── server.js
+│   └── .env
+│
+├── frontend/
+│   ├── src/
+│   ├── public/
+│   └── vite.config.js
+│
+├── package.json
+└── README.md
+```
+
+---
+
+# 🚀 Future Improvements
+
+- ❤️ Wishlist Feature
+- ⭐ Coupon Ratings & Reviews
+- 🔍 Advanced Search & Filters
+- 📱 Responsive UI Enhancements
+- 🔔 Real-time Notifications
+- 📊 Seller Dashboard
+
+---
+
+# 👨‍💻 Author
+
+**Prashant Bhardwaj**
+
+Full Stack Developer | MERN Stack Developer
+
+---
