@@ -8,7 +8,8 @@ const isValidEmail = require("../utils/validEmail");
 
 exports.sendOtp = async (req, res) => {
   try {
-    const { name, email, password, confirmPassword } = req.body;
+    const { name, password, confirmPassword } = req.body;
+    const email = typeof req.body.email === "string" ? req.body.email.trim().toLowerCase() : "";
 
     if (!name || !email || !password || !confirmPassword) {
       return res.status(400).json(
@@ -65,18 +66,24 @@ exports.sendOtp = async (req, res) => {
       { upsert: true, new: true }
     );
 
-    sendMail(email,
-      "Your OTP for Signup",
-      `Dear User,
-      \nYour One Time Password (OTP) for Signup : ${otp}
-      \nOTP is valid only for 5:00 mins. Do not share this OTP with anyone.`
-    )
+    try {
+      await sendMail(email,
+        "Your OTP for Signup",
+        `Dear User,
+        \nYour One Time Password (OTP) for Signup : ${otp}
+        \nOTP is valid only for 5:00 mins. Do not share this OTP with anyone.`
+      );
+    } catch (error) {
+      await otpModel.findOneAndDelete({ email, otp });
+      throw error;
+    }
     res.status(201).json({
       success: true,
       message: "OTP sent to your email. Enter it below to verify your account.",
     });
   }
   catch (error) {
+    console.error("OTP email failed:", error);
     res.status(500).json(
       {
         success: false,
@@ -90,7 +97,18 @@ exports.sendOtp = async (req, res) => {
 exports.signup = async (req, res) => {
 
   try {
-    const { name, email, password, otp } = req.body;
+    const { name, password, otp } = req.body;
+    const email = typeof req.body.email === "string" ? req.body.email.trim().toLowerCase() : "";
+
+    if (!name || !email || !password || !otp || !isValidEmail(email)) {
+      return res.status(400).json({ success: false, message: "Please provide valid signup details and OTP." });
+    }
+
+    const escapedEmail = email.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const existingUser = await userModel.findOne({ email: { $regex: `^${escapedEmail}$`, $options: "i" } });
+    if (existingUser) {
+      return res.status(409).json({ success: false, message: "An account with this email already exists. Please log in." });
+    }
 
     const stored = await otpModel.findOne({ email })
 
@@ -112,11 +130,10 @@ exports.signup = async (req, res) => {
       );
     }
 
-    await otpModel.findOneAndDelete({ email });
-
     const bcryptPassword = await bcrypt.hash(password, 10);
 
     await userModel.create({ name, email, password: bcryptPassword });
+    await otpModel.findOneAndDelete({ email, otp: stored.otp });
 
     res.status(201).json({
       success: true,
@@ -124,6 +141,7 @@ exports.signup = async (req, res) => {
     });
   }
   catch (error) {
+    console.error("Signup failed:", error);
     res.status(500).json(
       {
         success: false,
@@ -136,7 +154,8 @@ exports.signup = async (req, res) => {
 
 exports.login = async (req, res) => {
   try {
-    const { email, password } = req.body;
+    const { password } = req.body;
+    const email = typeof req.body.email === "string" ? req.body.email.trim() : "";
 
     if (!email || !password) {
       return res.status(400).json(
@@ -147,7 +166,8 @@ exports.login = async (req, res) => {
       );
     }
 
-    const user = await userModel.findOne({ email: email });
+    const escapedEmail = email.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const user = await userModel.findOne({ email: { $regex: `^${escapedEmail}$`, $options: "i" } });
 
     if (!user) {
       return res.status(404).json(
