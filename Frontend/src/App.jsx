@@ -21,7 +21,7 @@ function App() {
     () => {
       async function fetchUserInfo() {
         try {
-          const response = await axios.get("http://localhost:3000/islogin",
+          const response = await axios.get("http://localhost:3000/isLogin",
             { withCredentials: true }
           );
           setUser(response.data.user);
