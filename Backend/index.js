@@ -1,3 +1,5 @@
+require("dotenv").config();
+
 const express = require("express");
 const cookieParser = require("cookie-parser");
 const cors = require("cors");
@@ -5,8 +7,6 @@ const dbconnect = require("./config/dbconnect");
 const userRouter = require("./routes/user.route");
 const couponRouter = require("./routes/coupon.route");
 const paymentRouter = require("./routes/payment.route");
-require("dotenv").config();
-
 const app = express();
 const port = process.env.PORT;
 
