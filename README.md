@@ -53,11 +53,14 @@ Create a `.env` file inside the backend directory and add the following variable
 DATABASE_URL=
 RAZORPAY_KEY_ID=
 RAZORPAY_KEY_SECRET=
-EMAIL_USER=
-EMAIL_PASSWORD=
+BREVO_API_KEY=
+BREVO_SENDER_EMAIL=
+BREVO_SENDER_NAME=CouponHub
 JWT_SECRET=
-PORT=
+PORT=3000
 ```
+
+Verify the sender address or domain in Brevo before sending email. Keep the API key in the backend `.env` file and never expose it in the frontend.
 
 ---
 
